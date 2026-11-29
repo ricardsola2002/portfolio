@@ -21,6 +21,9 @@
     .figure-grid figure {margin:0 0 18px;}
     .architecture {width:100%; height:auto; background:white; border:1px solid var(--line); border-radius:5px;}
     @media(max-width:600px){.figure-grid {grid-template-columns:1fr;}.figure-placeholder{min-height:150px;}}
+    .sad-content [hidden] {display:none !important;}
+    .model-link {display:block;}
+    .model-link img {border:1px solid #dce4ec;}
   </style>
 </head>
 <body>
@@ -72,18 +75,41 @@
       <figcaption>Simplified view of the closed-loop control model. The sensor-based estimation loop is under development.</figcaption>
     </figure>
     <figure>
-      <!-- Replace with <img src="../assets/sad/simulink-model.png" alt="Top-level Simulink model"> -->
-      <div class="figure-placeholder">Simulink model<small>Screenshot to be added</small></div>
+      <a href="../assets/sad/simulink-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/simulink-model.png" alt="Top-level Simulink model" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Top-level Simulink model<small>Screenshot to be added: simulink-model.png</small></div>
       <figcaption>Top-level Simulink model.</figcaption>
     </figure>
     <h2>Dynamics and environmental modelling</h2>
+    <figure>
+      <a href="../assets/sad/orbital-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/orbital-model.png" alt="Orbital dynamics subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Orbital dynamics subsystem<small>Screenshot to be added: orbital-model.png</small></div>
+      <figcaption>Orbital dynamics subsystem.</figcaption>
+    </figure>
     <p>The dynamics of the satellite were calculated following the equation below:</p>
     <div class="equation">\[\mathbf I\dot{\boldsymbol\omega}+\boldsymbol\omega\times(\mathbf I\boldsymbol\omega)=\mathbf M_{\mathrm{thr}}+\mathbf M_{\mathrm{dist}}\]</div>
     <p>Here, \(\mathbf I\) is the spacecraft inertia matrix, \(\boldsymbol\omega\) is the inertial angular velocity expressed in the body frame, and the right-hand side represents the applied thruster and disturbance torques.</p>
     <p>The attitude was propagated using direction cosine matrices:</p>
     <div class="equation">\[\dot{\mathbf A}_{B/N}=-[\boldsymbol\omega]_{\times}\mathbf A_{B/N},\qquad \mathbf A_{B/L}=\mathbf A_{B/N}\mathbf A_{L/N}^{T}\]</div>
+    <figure>
+      <a href="../assets/sad/attitude-dynamics-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/attitude-dynamics-model.png" alt="Spacecraft attitude dynamics and kinematics subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Spacecraft attitude dynamics and kinematics subsystem<small>Screenshot to be added: attitude-dynamics-model.png</small></div>
+      <figcaption>Spacecraft attitude dynamics and kinematics subsystem.</figcaption>
+    </figure>
     <p>The environmental disturbances modelled were Gravity Gradient, Solar Radiation Pressure, and Magnetic Torque. These are relevant disturbances for satellites in LEO. A plot of the three throughout the simulation can be seen below.</p>
     <div class="equation">\[\mathbf M_{\mathrm{dist}}=\mathbf M_{\mathrm{GG}}+\mathbf M_{\mathrm{SRP}}+\mathbf M_{\mathrm{mag}}\]</div>
+    <figure>
+      <a href="../assets/sad/environment-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/environment-model.png" alt="Environmental disturbance torque subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Environmental disturbance torque subsystem<small>Screenshot to be added: environment-model.png</small></div>
+      <figcaption>Environmental disturbance torque subsystem.</figcaption>
+    </figure>
     <figure>
       <!-- Replace with <img src="../assets/sad/disturbances.png" alt="Environmental disturbance torques over time"> -->
       <div class="figure-placeholder">Environmental disturbance torques<small>MATLAB plot to be added</small></div>
@@ -95,19 +121,61 @@
     <div class="equation">\[\mathbf E=\mathbf A_{B/L}\mathbf A_d^T,\qquad \mathbf e_A=\frac12\operatorname{vee}(\mathbf E^T-\mathbf E)\]</div>
     <div class="equation">\[\phi=\cos^{-1}\!\left(\frac{\operatorname{tr}(\mathbf E)-1}{2}\right)\]</div>
     <p>The vector \(\mathbf e_A\) is used for feedback, while \(\phi\) is the angular separation from the desired attitude.</p>
+    <figure>
+      <a href="../assets/sad/attitude-error-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/attitude-error-model.png" alt="Attitude error subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Attitude error subsystem<small>Screenshot to be added: attitude-error-model.png</small></div>
+      <figcaption>Attitude error subsystem.</figcaption>
+    </figure>
     <h3>De-tumbling</h3>
     <div class="equation">\[\mathbf M_c=-\mathbf k_1\odot\boldsymbol\omega_e-\mathbf k_2\odot\operatorname{sign}(\boldsymbol\omega_e)\]</div>
+    <figure>
+      <a href="../assets/sad/detumbling-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/detumbling-model.png" alt="De-tumbling controller subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>De-tumbling controller subsystem<small>Screenshot to be added: detumbling-model.png</small></div>
+      <figcaption>De-tumbling controller subsystem.</figcaption>
+    </figure>
     <h3>PD controller</h3>
     <div class="equation">\[\mathbf M_c=-\mathbf k_p\odot\mathbf e_A-\mathbf k_d\odot\boldsymbol\omega_e\]</div>
+    <figure>
+      <a href="../assets/sad/pd-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/pd-model.png" alt="PD slew controller subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>PD slew controller subsystem<small>Screenshot to be added: pd-model.png</small></div>
+      <figcaption>PD slew controller subsystem.</figcaption>
+    </figure>
     <h3>Linear quadratic regulator (LQR)</h3>
     <div class="equation">\[\mathbf x_k=\begin{bmatrix}\mathbf e_A\\\boldsymbol\omega_e\end{bmatrix},\qquad \mathbf M_{c,k}=-\mathbf K_{\mathrm{LQR}}\mathbf x_k\]</div>
     <p>Here, \(\boldsymbol\omega_e\) denotes the relative angular-rate error, and \(\odot\) denotes element-wise multiplication.</p>
+    <figure>
+      <a href="../assets/sad/lqr-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/lqr-model.png" alt="LQR stabilization subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>LQR stabilization subsystem<small>Screenshot to be added: lqr-model.png</small></div>
+      <figcaption>LQR stabilization subsystem.</figcaption>
+    </figure>
     <h3>Controller switching</h3>
     <p>Controller selection is based on the relative angular velocity magnitude and the attitude error angle. The current thresholds are 0.05 rad/s for de-tumbling and 1° for the transition from PD to LQR.</p>
+    <figure>
+      <a href="../assets/sad/controller-switching-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/controller-switching-model.png" alt="Controller selection logic" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Controller selection logic<small>Screenshot to be added: controller-switching-model.png</small></div>
+      <figcaption>Controller selection logic.</figcaption>
+    </figure>
     <h2>Thruster modelling and allocation</h2>
     <p>The commanded torque is allocated to six thrusters using their positions and thrust directions.</p>
     <div class="equation">\[\mathbf M_{\mathrm{thr}}=\mathbf R_{\mathrm{thr}}\mathbf F\]</div>
     <div class="equation">\[\mathbf R_{\mathrm{thr}}=\begin{bmatrix}\mathbf r_1\times\hat{\mathbf u}_1 &amp; \cdots &amp; \mathbf r_6\times\hat{\mathbf u}_6\end{bmatrix}\]</div>
+    <figure>
+      <a href="../assets/sad/thruster-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/thruster-model.png" alt="Thruster allocation and actuation subsystem" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Thruster allocation and actuation subsystem<small>Screenshot to be added: thruster-model.png</small></div>
+      <figcaption>Thruster allocation and actuation subsystem.</figcaption>
+    </figure>
     <figure>
       <!-- Replace with <img src="../assets/sad/thruster-layout.png" alt="Spacecraft thruster arrangement"> -->
       <div class="figure-placeholder">Thruster arrangement<small>Spacecraft diagram to be added</small></div>
@@ -122,6 +190,13 @@
     </div>
     <h2>Future work</h2>
     <p>Sensor-based attitude determination and further testing with different initial conditions are still in development.</p>
+    <figure>
+      <a href="../assets/sad/sensor-model.png" target="_blank" rel="noopener" class="model-link">
+        <img src="../assets/sad/sensor-model.png" alt="Sensor modelling subsystem (under development)" loading="lazy" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+      </a>
+      <div class="figure-placeholder" hidden>Sensor modelling subsystem (under development)<small>Screenshot to be added: sensor-model.png</small></div>
+      <figcaption>Sensor modelling subsystem (under development).</figcaption>
+    </figure>
     <a class="back" href="../index.html#projects">← Back to projects</a>
   </div>
 </article></main>
